@@ -1,11 +1,19 @@
 # Changelog
 
-The 2.5.0 entry describes the source candidate, not a completed public binary
-release. Older entries are historical development notes; their compatibility
-claims are not current release acceptance. Use `QA.md` and
-`docs/release-status.md` for the current verification boundary.
+Older entries are historical development notes. See the release notes for
+the current verification limits.
 
-## 2.5.0 - unreleased
+## 2.5.1 - 2026-12-14
+
+- Add performance presets, per-tab memory controls and private-memory readings.
+- Keep the original page visible when navigation starts an attachment download.
+- Clear stale logical focus when a tab closes and support explicit WebView2 retry.
+- Handle a stale startup cache after its browser profile was moved.
+- Bundle .NET 10 LTS in the app and dedicated updater. Require SHA-256 verification before extracting update downloads.
+
+[Release notes and verification limits](docs/public-release-notes-2.5.1.md)
+
+## 2.5.0
 
 - Rename the Windows application and release ZIP to Quick Panel.
 - Copy and verify established profile data in the new Quick Panel directory before browser startup, retaining the old directory for recovery.

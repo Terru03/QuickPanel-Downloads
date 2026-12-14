@@ -2,11 +2,10 @@
 
 **Your everyday tools, one shortcut away.**
 
-> **Quick Panel 2.5.0 — unsigned release for Windows x64.**
-> [Download the ZIP](https://github.com/Terru03/QuickPanel-Downloads/releases/download/v2.5.0/QuickPanel-2.5.0-win-x64.zip) ·
-> [Release notes and checksums](https://github.com/Terru03/QuickPanel-Downloads/releases/tag/v2.5.0)
-> Windows may show an unknown-publisher warning or block this unsigned app.
-> Start with a fresh Windows account; legacy upgrades are not yet approved.
+> **Quick Panel 2.5.1 · unsigned Windows x64 release**
+> [Download the ZIP](https://github.com/Terru03/QuickPanel-Downloads/releases/download/v2.5.1/QuickPanel-2.5.1-win-x64.zip) ·
+> [Release notes and checksums](https://github.com/Terru03/QuickPanel-Downloads/releases/tag/v2.5.1)
+> Windows may show an unknown-publisher warning or block unsigned apps.
 
 ## What is Quick Panel?
 
@@ -20,11 +19,11 @@ initial default tabs include several AI services.
 
 ## Screenshot or demo
 
-![Quick Panel 2.5.0 with a signed-out website in its Windows panel](docs/media/2.5.0/quick-panel-2.5.0-workspace.jpg)
+![Quick Panel 2.5.1 Trip Planner in the Windows panel](docs/media/2.5.1/quick-panel-2.5.1-workspace.jpg)
 
-Actual 2.5.0 application captured in a disposable Windows VM. See the
-[screenshot gallery](docs/media/2.5.0/README.md) for the Add tab dialog and browser
-profile choices, and [release status](docs/release-status.md) for verification limits.
+Captured from the exact 2.5.1 ZIP in an isolated preview. See the
+[screenshot gallery](docs/media/2.5.1/README.md) and
+[release notes](docs/public-release-notes-2.5.1.md) for verification limits.
 
 ## Major features
 
@@ -42,23 +41,23 @@ varies by application; see [compatibility notes](EXTERNAL-APPS.md).
 
 ## Download and installation
 
-Download `QuickPanel-2.5.0-win-x64.zip` and `SHA256SUMS.txt` from the
-[2.5.0 release release](https://github.com/Terru03/QuickPanel-Downloads/releases/tag/v2.5.0).
-The package includes .NET and requires Microsoft Edge WebView2 Runtime.
+Download `QuickPanel-2.5.1-win-x64.zip` and `SHA256SUMS.txt` from the
+[2.5.1 release](https://github.com/Terru03/QuickPanel-Downloads/releases/tag/v2.5.1).
+The package includes .NET 10 and requires Microsoft Edge WebView2 Runtime.
 
 Compare the ZIP's hash with the ZIP entry in `SHA256SUMS.txt`:
 
 ```powershell
-Get-FileHash .\QuickPanel-2.5.0-win-x64.zip -Algorithm SHA256
+Get-FileHash .\QuickPanel-2.5.1-win-x64.zip -Algorithm SHA256
 ```
 
 Extract the complete ZIP into a dedicated folder, keep its files together, and
 open `QuickPanel.exe`. This free release is unsigned; a checksum checks download
 integrity and does not establish a trusted publisher identity.
 
-Use a fresh Windows account or disposable VM for this release. Do not replace
-an existing 2.4 installation or assume that extracting to another folder isolates
-its profile. See the [known limitations](docs/release-status.md).
+Use `QuickPanel.exe --preview` for a test instance with separate settings and
+browser data. Keep existing AIQuickPanel 2.4.x installations and profiles in
+place. The direct legacy update path remains unverified.
 
 Developers can build using the commands below. Run development builds on a
 **disposable Windows user or VM**: startup can migrate a legacy profile. Do not
@@ -101,14 +100,15 @@ and other unsupported windows are excluded. See [EXTERNAL-APPS.md](EXTERNAL-APPS
 
 ## Updates
 
-The public updater checks this repository's latest GitHub release without
-GitHub CLI or private credentials. Version 2.5.0 is also available as a direct
-ZIP download. Publishing release metadata does not prove the complete old-version
-GUI upgrade path.
+From 2.5.0, go to **Settings → Updates → Check for updates**. The default update
+source reads this repository's latest stable GitHub release without GitHub CLI
+or private credentials. The app can download and verify the ZIP from Settings.
+Startup checks are opt-in.
 
-The planned 2.4.13 compatibility bridge is still pending GUI acceptance.
-Do not replace a legacy installation with this release. Retain existing
-settings, browser profiles, and recovery material.
+The package passed automated download, profile preservation and file-level
+rollback checks. Live GUI update, restart, sign-in retention and interrupted
+recovery remain unverified. Keep your backups. The legacy 2.4.13 bridge still
+needs separate acceptance.
 
 ## Privacy and local data
 
@@ -130,8 +130,9 @@ Use [SECURITY.md](SECURITY.md) for confidential vulnerability reports.
 
 ## Development information
 
-Quick Panel is a WPF application targeting .NET 8 for Windows. Install the .NET 8
-SDK on Windows and run:
+This repository retains the 2.5.0 source snapshot. It uses WPF and .NET 8.
+The 2.5.1 binary is built separately and includes .NET 10. To build the source
+snapshot on Windows, install the .NET 8 SDK and run:
 
 ```powershell
 dotnet restore .\QuickPanel.sln
